@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel · Eternal Forest</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body class="admin">
+  <div class="admin-drawer-backdrop" id="admin-backdrop"></div>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a href="/panel" class="admin-brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/></svg></span>
+        <span><strong>ETERNAL</strong><span>FOREST</span></span>
+      </a>
+      <div class="admin-status"><span class="dot" id="sys-dot"></span><span id="sys-label">System…</span></div>
+      <p class="nav-group">Główne</p>
+      <a class="side-link" href="/panel" data-view="dashboard"><span class="nav-ico">🏠</span><span class="nav-txt">Dashboard</span></a>
+      <p class="nav-group">Bot</p>
+      <a class="side-link" href="/panel#commands" data-view="commands"><span class="nav-ico">⚙</span><span class="nav-txt">Komendy</span></a>
+      <a class="side-link" href="/panel#shop" data-view="shop"><span class="nav-ico">🛒</span><span class="nav-txt">Sklep</span></a>
+      <a class="side-link" href="/panel#tickets" data-view="tickets"><span class="nav-ico">🎫</span><span class="nav-txt">Tickety</span></a>
+      <a class="side-link" href="/panel#autorole" data-view="autorole"><span class="nav-ico">🤖</span><span class="nav-txt">Autorole</span></a>
+      <a class="side-link" href="/panel#voice-time" data-view="voice-time"><span class="nav-ico">🎙</span><span class="nav-txt">Czas na kanale</span></a>
+      <a class="side-link" href="/panel#top-time" data-view="top-time"><span class="nav-ico">🏆</span><span class="nav-txt">TOP czasu</span></a>
+      <p class="nav-group">Zarządzanie</p>
+      <a class="side-link" href="/panel#settings" data-view="settings"><span class="nav-ico">🔧</span><span class="nav-txt">Ustawienia</span></a>
+      <a class="side-link" href="/panel#players" data-view="players"><span class="nav-ico">👥</span><span class="nav-txt">Gracze</span></a>
+      <div class="admin-sidebar-foot">
+        <div class="side-user">
+          <img id="me-avatar" src="" alt="" width="32" height="32" />
+          <span>
+            <strong id="me-name">{{USER}}</strong>
+            <span class="moss" style="font-size:0.72rem">Administrator</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost" href="/logout">Wyloguj</a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <button type="button" class="btn btn-ghost admin-burger" id="admin-open" aria-label="Menu">☰</button>
+        <span class="serif">Eternal Forest</span>
+        <span class="moss" id="top-status">Panel administracyjny</span>
+      </header>
+      <div class="admin-content">
+
+        <section class="admin-view" data-view="dashboard">
+          <header class="page-hero">
+            <p class="page-kicker">Eternal Forest</p>
+            <h1 class="serif" style="margin:0">Panel administracyjny</h1>
+            <p id="dash-online">● System…</p>
+          </header>
+          <div class="stat-grid" id="stats">
+            <article class="forest-card"><p class="page-kicker" style="margin:0">Status API</p><p class="stat-value" id="st-api" style="margin:.35rem 0 0">—</p></article>
+            <article class="forest-card"><p class="page-kicker" style="margin:0">Liczba komend</p><p class="stat-value" id="st-cmd" style="margin:.35rem 0 0">—</p></article>
+            <article class="forest-card"><p class="page-kicker" style="margin:0">Liczba przedmiotów sklepu</p><p class="stat-value" id="st-shop" style="margin:.35rem 0 0">—</p></article>
+            <article class="forest-card"><p class="page-kicker" style="margin:0">Liczba graczy</p><p class="stat-value" id="st-players" style="margin:.35rem 0 0">—</p></article>
+            <article class="forest-card"><p class="page-kicker" style="margin:0">Status Discord</p><p class="stat-value" id="st-dc" style="margin:.35rem 0 0">—</p></article>
+            <article class="forest-card"><p class="page-kicker" style="margin:0">Status bazy danych</p><p class="stat-value" id="st-db" style="margin:.35rem 0 0">—</p></article>
+          </div>
+          <div class="forest-card" style="margin-top:1.1rem;padding:1.2rem">
+            <h2 class="serif" style="margin:0 0 .5rem">Ostatnie aktywności</h2>
+            <div id="activity"></div>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view="commands" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Bot</p>
+            <h1 class="serif" style="margin:0">Komendy</h1>
+            <p>Włączanie i cooldown. Szansa / min / max tylko gdy komenda je ma — nasze slash commands mają enabled + cooldown.</p>
+          </header>
+          <input class="field" id="q" placeholder="Szukaj komendy…" />
+          <div class="chips" id="chips" style="margin:.8rem 0"></div>
+          <div class="cmd-grid" id="grid"></div>
+        </section>
+
+        <section class="admin-view" data-view="shop" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Ekonomia</p>
+            <h1 class="serif" style="margin:0">Sklep</h1>
+            <p>Zarządzaj przedmiotami ekonomii. Lista idzie do /shop na Discordzie.</p>
+          </header>
+          <button type="button" class="btn btn-accent" id="shop-add">+ Dodaj przedmiot</button>
+          <article class="forest-card" id="shop-form" style="margin-top:1rem;padding:1.2rem" hidden>
+            <h2 class="serif" style="margin:0 0 .8rem" id="shop-form-title">Nowy przedmiot</h2>
+            <input type="hidden" id="f-id" value="" />
+            <label class="label">Nazwa</label>
+            <input class="field" id="f-name" />
+            <label class="label">Cena</label>
+            <input class="field" id="f-price" type="number" min="0" value="0" />
+            <label class="label">Kategoria</label>
+            <input class="field" id="f-cat" value="ranga" />
+            <label class="label">Opis</label>
+            <textarea class="field" id="f-desc" rows="3"></textarea>
+            <label class="label">Efekt</label>
+            <select class="field" id="f-eff">
+              <option value="ranga">ranga</option>
+              <option value="item">item</option>
+              <option value="klucz">klucz</option>
+              <option value="inne">inne</option>
+            </select>
+            <label class="label">Wartość / parametr</label>
+            <input class="field" id="f-val" />
+            <div class="row" style="margin-top:1rem">
+              <button type="button" class="btn btn-accent" id="f-ok">Zapisz</button>
+              <button type="button" class="btn btn-ghost" id="f-cancel">Anuluj</button>
+            </div>
+          </article>
+          <div id="shop-list" style="margin-top:1rem"></div>
+        </section>
+
+        <section class="admin-view" data-view="tickets" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Discord</p>
+            <h1 class="serif" style="margin:0">Tickety</h1>
+            <p>Ustawienia panelu zgłoszeń. Bot musi móc zarządzać kanałami.</p>
+          </header>
+          <div class="forest-card" style="padding:1.2rem">
+            <label class="switch-row"><span>System ticketów</span><input class="switch" id="t-on" type="checkbox" checked /></label>
+            <label class="label">ID kategorii</label>
+            <input class="field" id="t-cat" />
+            <label class="label">ID roli obsługi</label>
+            <input class="field" id="t-role" />
+            <label class="label">ID kanału logów</label>
+            <input class="field" id="t-logs" />
+            <label class="label">ID kanału panelu</label>
+            <input class="field" id="t-panel" />
+            <label class="label">Tytuł panelu</label>
+            <input class="field" id="t-title" value="Ticket Easy HC" />
+            <label class="label">Tekst przycisku</label>
+            <input class="field" id="t-btn" value="Otwórz ticket" />
+            <label class="label">Kolor przycisku</label>
+            <select class="field" id="t-color">
+              <option value="success">zielony (success)</option>
+              <option value="primary">blurple</option>
+              <option value="secondary">szary</option>
+              <option value="danger">czerwony</option>
+            </select>
+            <label class="label">Opis panelu</label>
+            <textarea class="field" id="t-desc" rows="6"></textarea>
+            <div class="row" style="margin-top:1rem">
+              <button type="button" class="btn btn-accent" id="t-save">Zapisz ustawienia</button>
+              <button type="button" class="btn btn-ghost" id="t-send">Wyślij panel na Discord</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view="autorole" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Discord</p>
+            <h1 class="serif" style="margin:0">Autorole</h1>
+            <p>Rola nadawana przy dołączeniu. Weryfikacja Gracz działa osobno.</p>
+          </header>
+          <div class="forest-card" style="padding:1.2rem">
+            <label class="switch-row"><span>Włącz autorole</span><input class="switch" id="a-on" type="checkbox" /></label>
+            <label class="label">ID roli</label>
+            <input class="field" id="a-role" />
+            <p class="moss">Bot musi mieć rangę wyżej niż nadawana rola oraz uprawnienie Zarządzanie rolami.</p>
+            <button type="button" class="btn btn-accent" id="a-save" style="margin-top:1rem">Zapisz</button>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view="voice-time" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Głosowe</p>
+            <h1 class="serif" style="margin:0">Czas na kanale</h1>
+            <p>Śledzenie VC. Kanały wykrywane automatycznie.</p>
+          </header>
+          <div class="forest-card" style="padding:1.2rem">
+            <label class="switch-row"><span>Tracking</span><input class="switch" id="v-on" type="checkbox" checked /></label>
+            <label class="label">Kanał raportów (ID)</label>
+            <input class="field" id="v-ch" />
+            <label class="switch-row"><span>Powiadomienia wejścia/wyjścia</span><input class="switch" id="v-jl" type="checkbox" /></label>
+            <label class="switch-row"><span>Powiadomienia serwera</span><input class="switch" id="v-sv" type="checkbox" /></label>
+            <label class="switch-row"><span>Ranking tygodniowy</span><input class="switch" id="v-w" type="checkbox" checked /></label>
+            <label class="switch-row"><span>Ranking miesięczny</span><input class="switch" id="v-m" type="checkbox" checked /></label>
+            <button type="button" class="btn btn-accent" id="v-save" style="margin-top:1rem">Zapisz</button>
+          </div>
+          <div class="stat-grid" style="margin-top:1rem">
+            <article class="forest-card"><p class="page-kicker">1. miejsce</p><input class="field" data-rw="1" placeholder="Nagroda / ID roli" /></article>
+            <article class="forest-card"><p class="page-kicker">2. miejsce</p><input class="field" data-rw="2" placeholder="Nagroda / ID roli" /></article>
+            <article class="forest-card"><p class="page-kicker">3. miejsce</p><input class="field" data-rw="3" placeholder="Nagroda / ID roli" /></article>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view="top-time" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Ranking</p>
+            <h1 class="serif" style="margin:0">TOP czasu głosowego</h1>
+            <p>Czas z trackera VC bota.</p>
+          </header>
+          <div class="chips" id="per">
+            <button type="button" class="btn btn-accent" data-p="week">Ten tydzień</button>
+            <button type="button" class="btn btn-ghost" data-p="month">Ten miesiąc</button>
+            <button type="button" class="btn btn-ghost" data-p="all">Cały czas</button>
+          </div>
+          <div id="ranks" style="margin-top:1rem"></div>
+        </section>
+
+        <section class="admin-view" data-view="settings" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Ekonomia panelu</p>
+            <h1 class="serif" style="margin:0">Ustawienia</h1>
+            <p>Symbol pieniędzy i startowe salda.</p>
+          </header>
+          <div class="forest-card" style="padding:1.2rem">
+            <label class="label">Symbol pieniędzy</label>
+            <input class="field" id="s-sym" value="$" />
+            <label class="label">Pozycja symbolu</label>
+            <select class="field" id="s-pos">
+              <option value="before">przed kwotą</option>
+              <option value="after">po kwocie</option>
+            </select>
+            <label class="label">Startowy portfel</label>
+            <input class="field" id="s-w" type="number" min="0" value="0" />
+            <label class="label">Startowy bank</label>
+            <input class="field" id="s-b" type="number" min="0" value="0" />
+            <label class="label">Podatek %</label>
+            <input class="field" id="s-t" type="number" min="0" max="100" value="0" />
+            <button type="button" class="btn btn-accent" id="s-save" style="margin-top:1rem">Zapisz ustawienia</button>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view="players" hidden>
+          <header class="page-hero">
+            <p class="page-kicker">Konta</p>
+            <h1 class="serif" style="margin:0">Gracze</h1>
+            <p>Lista z kluczy Discord ↔ Minecraft oraz sald panelu.</p>
+          </header>
+          <input class="field" id="pq" placeholder="Szukaj nicku lub Discord…" />
+          <div id="plist" class="table-wrap" style="margin-top:1rem"></div>
+          <button type="button" class="btn btn-danger" id="wipe" style="margin-top:1.2rem">Wyczyść całą ekonomię</button>
+        </section>
+
+      </div>
+    </div>
+  </div>
+  <div class="toast-host" id="toasts"></div>
+  <div class="modal-back" id="modal"></div>
+  <script src="/js/commands.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

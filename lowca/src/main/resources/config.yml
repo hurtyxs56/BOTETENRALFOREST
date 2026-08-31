@@ -1,0 +1,264 @@
+# ═══════════════════════════════════════════════════════════
+#  ŁOWCA — konfiguracja pluginu (Paper 1.21.6)
+#  Eternal Forest
+# ═══════════════════════════════════════════════════════════
+
+server:
+  name: "ETERNAL FOREST"
+  currency-suffix: "$"
+
+database:
+  # sqlite | mysql
+  type: sqlite
+  sqlite-file: lowca.db
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: lowca
+    username: lowca
+    password: ""
+    pool-size: 8
+
+discord:
+  enabled: false
+  webhook: "TUTAJ_WEBHOOK"
+  channel-name: "paragony"
+  username: "ŁOWCA"
+  color: 13938487
+
+npc:
+  enabled: true
+  plugin: ZNPCs
+  integration:
+    znpcs: true
+  hunter-npc-id: -1
+  hunter-npcs: []
+  open-menu-on:
+    left-click: true
+    right-click: true
+  assign-timeout-seconds: 30
+
+economy:
+  enabled: true
+
+duel:
+  min-stake: 100
+  max-stake: 1000000
+  default-stake: 1000
+  stake-step-small: 100
+  stake-step-large: 1000
+  accept-timeout-seconds: 30
+  countdown-seconds: 5
+  duration-seconds: 180
+  commission-percent: 5
+  invite-cooldown-seconds: 8
+  keep-inventory: true
+  keep-exp: true
+  restore-health: true
+  freeze-during-countdown: true
+  refund-on-draw: true
+  refund-on-leave-area: true
+  refund-on-quit: true
+  forfeit-on-quit: false
+  kits:
+    diamond:
+      name: "Diament"
+      extra: 0
+      icon: DIAMOND_SWORD
+    netherite:
+      name: "Netherite"
+      extra: 20000
+      icon: NETHERITE_SWORD
+  lobby:
+    world: spawn
+    x: 123.917
+    y: 110.0
+    z: -237.343
+    yaw: -88.1
+    pitch: -11.1
+    region:
+      min: { x: 115.0, y: 105.0, z: -250.0 }
+      max: { x: 140.0, y: 125.0, z: -225.0 }
+  arena:
+    enabled: true
+    world: spawn
+    player1: { x: 161.416, y: 112.0, z: -237.503, yaw: 90.0, pitch: 0.0 }
+    player2: { x: 149.500, y: 112.0, z: -237.500, yaw: -90.0, pitch: 0.0 }
+    region:
+      min: { x: 140.0, y: 108.0, z: -252.0 }
+      max: { x: 175.0, y: 125.0, z: -222.0 }
+
+bounty:
+  min-amount: 1000
+  max-amount: 10000000
+  default-amount: 5000
+  amount-step-small: 1000
+  amount-step-large: 5000
+  allow-self: false
+  killer-can-claim-own: false
+  stack-rewards: true
+  expire-hours: 0
+  refund-on-expire: true
+  cooldown-seconds: 5
+  broadcast: true
+
+sounds:
+  click: "minecraft:ui.button.click"
+  success: "minecraft:entity.player.levelup"
+  error: "minecraft:entity.villager.no"
+  menu-open: "minecraft:block.chest.open"
+  menu-close: "minecraft:block.chest.close"
+  duel-start: "minecraft:entity.ender_dragon.growl"
+  bounty: "minecraft:entity.wither.spawn"
+
+gui:
+  hunter:
+    title: "&6🏹 ŁOWCA"
+    size: 27
+    fill-material: BLACK_STAINED_GLASS_PANE
+    fill-name: "&7"
+    items:
+      duels:
+        slot: 11
+        material: DIAMOND_SWORD
+        name: "&b⚔️ DUELE"
+        lore:
+          - "&7Pojedynki między graczami."
+          - "&7Ustaw stawkę i wyślij zaproszenie."
+          - ""
+          - "&eKliknij, aby otworzyć"
+        action: duels
+      bounty:
+        slot: 13
+        material: GOLD_INGOT
+        name: "&6💰 NAGRODY ZA ZABICIE"
+        lore:
+          - "&7Wystaw nagrodę za głowę gracza."
+          - "&7Zabójca odbiera pulę nagród."
+          - ""
+          - "&eKliknij, aby otworzyć"
+        action: bounty
+      kits:
+        slot: 15
+        material: NETHERITE_CHESTPLATE
+        name: "&d⚔ ZESTAWY DO WALKI"
+        lore:
+          - "&7Wybierz zestaw na pojedynek."
+          - "&7Diament albo netherite (dopłata)."
+          - "&cOP: PPM w menu zestawów, żeby edytować."
+          - ""
+          - "&eKliknij, aby otworzyć"
+        action: kits
+      close:
+        slot: 22
+        material: BARRIER
+        name: "&c❌ ZAMKNIJ"
+        lore:
+          - "&7Zamknij menu Łowcy."
+        action: close
+  duel-players:
+    title: "&b⚔️ DUELE &8— &7wybierz gracza"
+    size: 54
+  duel-stake:
+    title: "&b⚔️ DUELE &8— &7stawka"
+    size: 27
+  bounty-players:
+    title: "&6💰 BOUNTY &8— &7wybierz cel"
+    size: 54
+  bounty-amount:
+    title: "&6💰 BOUNTY &8— &7kwota"
+    size: 27
+  kits:
+    title: "&d⚔ ZESTAWY DO WALKI"
+    size: 27
+  kit-editor:
+    title: "&d⚔ EDYCJA ZESTAWU"
+
+messages:
+  prefix: "&6🏹 &eŁOWCA &8» &r"
+  no-permission: "&cNie masz uprawnień."
+  players-only: "&cTa komenda jest dostępna tylko dla graczy."
+  unknown-player: "&cNie znaleziono gracza &f{player}&c."
+  economy-disabled: "&cEkonomia jest wyłączona. Zainstaluj Vault i plugin ekonomii."
+  not-enough-money: "&cNie masz wystarczających środków. Wymagana kwota: &f{amount}"
+  invalid-amount: "&cNieprawidłowa kwota."
+  amount-min: "&cMinimalna kwota to &f{amount}&c."
+  amount-max: "&cMaksymalna kwota to &f{amount}&c."
+  reload: "&aKonfiguracja Łowcy została przeładowana."
+  help-header: "&6&lKomendy Łowcy"
+  cooldown: "&cOdczekaj jeszcze &f{seconds}s&c."
+  console-player-required: "&cPodaj nick gracza."
+
+  npc-click-prompt: "&6🏹 Kliknij NPC ZNPCs, któremu chcesz przypisać funkcję Łowcy."
+  npc-set: "&a✅ NPC został ustawiony jako Łowca. &7(ID: &f{id}&7)"
+  npc-already: "&eTen NPC jest już ustawiony jako Łowca. &7(ID: &f{id}&7)"
+  npc-disabled: "&cIntegracja NPC jest wyłączona."
+  npc-unavailable: "&cZNPCs nie jest dostępne. Integracja NPC jest wyłączona."
+  npc-timeout: "&cCzas na wybór NPC minął."
+  npc-not-znpcs: "&cKliknij NPC pochodzącego z ZNPCs."
+  npc-list-header: "&6Przypisane NPC Łowcy: &f{count}"
+  npc-list-empty: "&7Brak przypisanych NPC. Użyj &f/lowca setnpc"
+  npc-removed: "&aUsunięto NPC o ID &f{id}&a z listy Łowcy."
+  npc-remove-missing: "&cNPC o ID &f{id}&c nie jest na liście Łowcy."
+  npc-cleared: "&aWyczyszczono listę NPC Łowcy."
+
+  menu-no-permission: "&cNie możesz korzystać z Menu Łowcy."
+
+  duel-usage: "&eUżycie: &f/duel <gracz> &7| &f/duel accept <gracz> &7| &f/duel deny <gracz> &7| &f/duel cancel"
+  duel-self: "&cNie możesz wyzwać samego siebie."
+  duel-offline: "&cGracz &f{player}&c jest offline."
+  duel-busy-self: "&cJuż masz aktywne zaproszenie lub pojedynek."
+  duel-busy-other: "&cGracz &f{player}&c jest zajęty innym pojedynkiem."
+  duel-invite-sent: "&aWysłano zaproszenie do &f{player}&a. Stawka: &f{amount} &7(&f{kit}&7)"
+  duel-invite-received: "&6{player} &ewyzwał Cię na pojedynek! Stawka: &f{amount} &7Zestaw: &f{kit}"
+  duel-invite-actions: "&a[✔ AKCEPTUJ] &8| &c[✘ ODRZUĆ]"
+  duel-no-invite: "&cNie masz zaproszenia od gracza &f{player}&c."
+  duel-expired: "&cZaproszenie do pojedynku wygasło. Środki zostały zwrócone."
+  duel-denied: "&cOdrzucono zaproszenie od gracza &f{player}&c."
+  duel-denied-other: "&cGracz &f{player}&c odrzucił Twoje zaproszenie. Środki zostały zwrócone."
+  duel-cancelled: "&eAnulowano zaproszenie / pojedynek. Środki zostały zwrócone."
+  duel-accepted: "&aZaproszenie zaakceptowane. Wpłacono &f{amount}&a."
+  duel-countdown: "&ePojedynek za &f{seconds}s&e..."
+  duel-start: "&a&lPOJEDYNEK ROZPOCZĘTY!"
+  duel-win: "&aWygrałeś pojedynek z &f{player}&a! Nagroda: &f{amount}"
+  duel-lose: "&cPrzegrałeś pojedynek z &f{player}&c."
+  duel-draw: "&ePojedynek zakończył się remisem. Stawki zwrócone."
+  duel-broadcast-win: "&6🏹 &f{winner} &7pokonał &f{loser} &7w pojedynku. Nagroda: &f{amount}"
+  duel-forfeit: "&eGracz &f{player}&e opuścił pojedynek. Walkower."
+  duel-arena-missing: "&cArena pojedynków nie jest skonfigurowana."
+  duel-no-session: "&cNie masz aktywnego pojedynku."
+  duel-stake-info: "&7Aktualna stawka: &f{amount}"
+  duel-lobby-tp: "&7Zostałeś przeniesiony przed arenę. Poczekaj na potwierdzenie walki."
+  duel-arena-tp: "&7Walka potwierdzona. Teleport na arenę..."
+  duel-left-area: "&eOpuszczono teren pojedynku. Środki zostały zwrócone."
+  duel-unconfirmed-refund: "&eWalka nie została potwierdzona. Zwrócono &f{amount}&e."
+  duel-opponent-poor: "&cGracz &f{player}&c nie ma &f{amount}&c na pojedynek."
+
+  bounty-usage: "&eUżycie: &f/bounty <gracz> <kwota>"
+  bounty-self: "&cNie możesz wystawić nagrody za siebie."
+  bounty-placed: "&6🏹 WYSTAWIONO NAGRODĘ\n&7Za zabicie gracza &f{player} &7otrzymasz:\n&6{amount}\n&aNagroda została aktywowana."
+  bounty-placed-target: "&cNa Twoją głowę wystawiono nagrodę &f{amount}&c od gracza &f{placer}&c."
+  bounty-claimed: "&c☠️ &lBOUNTY WYKONANE!\n&7Gracz &f{killer} &7zabił &f{target}.\n&6💰 Nagroda: &f{amount}"
+  bounty-none: "&cGracz &f{player}&c nie ma aktywnych nagród."
+  bounty-removed: "&aUsunięto nagrodę za gracza &f{player}&a."
+  bounty-cleared: "&aWyczyszczono wszystkie nagrody za gracza &f{player}&a."
+  bounty-given: "&aDodano nagrodę &f{amount}&a za gracza &f{player}&a."
+  bounty-own-denied: "&cNie możesz odebrać własnej nagrody."
+  bounty-expired-refund: "&eTwoja nagroda za &f{player} &ewygasła. Zwrócono &f{amount}&e."
+  bounty-total: "&7Łączna pula za &f{player}&7: &f{amount} &8({count} nagród)"
+
+  kit-selected: "&aWybrano zestaw: &f{kit}&a. Będzie używany przy następnym pojedynku."
+  kit-saved: "&aZapisano zestaw &f{kit}&a. Zmiany wchodzą od kolejnej walki."
+
+  stats-header: "&6&lStatystyki Łowcy &8— &f{player}"
+  stats-line: "&7{label}: &f{value}"
+  receipt-not-found: "&cNie znaleziono paragonu #{number}."
+  receipt-header: "&6Paragon #{number}"
+  admin-usage: "&eUżycie: /lowca reload | setnpc | stats | receipt | givebounty | removebounty | clearbounty | kits | help"
+
+receipt:
+  payment-method: "Saldo gracza"
+  service-duel-stake: "Stawka pojedynku"
+  service-duel-prize: "Wygrana z pojedynku"
+  service-bounty-place: "Wystawienie nagrody"
+  service-bounty-claim: "Odbiór nagrody (bounty)"

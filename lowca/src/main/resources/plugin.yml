@@ -1,0 +1,52 @@
+name: Lowca
+prefix: ŁOWCA
+main: pl.eternalforest.lowca.LowcaPlugin
+version: 1.0.0
+api-version: '1.21'
+folia-supported: false
+authors: [EternalForest]
+description: Duele, nagrody za zabicie i zestawy do walki
+website: https://eternalforest.pl
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - ZNPCsPlus
+  - ServersNPC
+  - ZNPCs
+  - Citizens
+
+commands:
+  lowca:
+    description: Menu Łowcy i komendy administracyjne
+    usage: /lowca [reload|setnpc|stats|help|...]
+    aliases: [hunter, lowcy]
+  duel:
+    description: Pojedynki między graczami
+    usage: /duel <gracz|accept|deny|cancel>
+    aliases: [pojedynek]
+  bounty:
+    description: Wystaw nagrodę za zabicie gracza
+    usage: /bounty <gracz> <kwota>
+    aliases: [nagroda, glowka]
+
+permissions:
+  lowca.use:
+    description: Otwieranie Menu Łowcy
+    default: true
+  lowca.duel:
+    description: Udział w pojedynkach
+    default: true
+  lowca.bounty:
+    description: Wystawianie nagród za zabicie
+    default: true
+  lowca.npc:
+    description: Przypisywanie NPC Łowcy (ZNPCs)
+    default: op
+  lowca.admin:
+    description: Pełna administracja pluginu ŁOWCA
+    default: op
+    children:
+      lowca.use: true
+      lowca.duel: true
+      lowca.bounty: true
+      lowca.npc: true

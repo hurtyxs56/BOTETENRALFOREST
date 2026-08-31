@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rekrutacja · Eternal Forest</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="fireflies" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <header class="public-nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13h.01M15 13h.01"/></svg></span>
+        Eternal Forest <span class="brand-tag">Bot</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="/">Start</a>
+        <a class="nav-link" href="/funkcje">Funkcje</a>
+        <a class="nav-link" href="/komendy">Komendy</a>
+        <a class="nav-link is-active" href="/rekrutacja">Rekrutacja</a>
+        <a class="btn btn-accent" href="/panel">Panel</a>
+      </nav>
+      <button type="button" class="btn btn-ghost nav-toggle" id="nav-open">Menu</button>
+    </div>
+  </header>
+  <div class="drawer" id="drawer">
+    <aside class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <span class="serif" style="font-size:1.2rem">Menu</span>
+        <button type="button" class="btn btn-ghost" id="nav-close">Zamknij</button>
+      </div>
+      <a class="drawer-link" href="/">Start</a>
+      <a class="drawer-link" href="/funkcje">Funkcje</a>
+      <a class="drawer-link" href="/komendy">Komendy</a>
+      <a class="drawer-link is-active" href="/rekrutacja">Rekrutacja</a>
+      <a class="btn btn-accent" style="margin-top:1rem" href="/panel">Panel</a>
+    </aside>
+  </div>
+
+  <main class="page space">
+    <header class="page-hero">
+      <p class="page-kicker">Ekipa</p>
+      <h1 class="serif">Rekrutacja</h1>
+      <p class="moss">Lista wymagań, formularz na Discordzie, decyzja administracji tutaj i na kanale decyzji.</p>
+    </header>
+
+    <section class="forest-card" style="padding:1.6rem">
+      <h2 class="serif" style="margin:0 0 0.8rem">Wymagania</h2>
+      <ol class="req-list" id="req-list"></ol>
+      <p class="moss" style="margin-top:1rem">Podanie składasz przyciskiem <strong>Rekrutacja</strong> na Discordzie. Pytania: nick MC, wiek, ranga, doświadczenie, dlaczego Ty.</p>
+    </section>
+
+    <section class="forest-card" style="padding:1.6rem;margin-top:1.25rem" id="apps-box">
+      <h2 class="serif" style="margin:0 0 0.8rem">Podania</h2>
+      <p class="moss" id="apps-hint">Ładowanie…</p>
+      <div id="apps-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-copy">© {{YEAR}} Eternal Forest</p>
+  </footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/recruit.js"></script>
+</body>
+</html>

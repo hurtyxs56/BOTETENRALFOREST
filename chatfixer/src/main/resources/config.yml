@@ -1,0 +1,84 @@
+# MiniMessage + Nexo glyphs.
+# <prefix> / <suffix> = prefix/suffix z LuckPerms (moze zawierac <glyph:id> albo %nexo_id%).
+# Mozesz tez wstawic glyphy Nexo wprost: %nexo_gracz% albo <glyph:gracz>
+# <player> i <message> sa wstawiane jako komponenty (wiadomosc gracza NIE jest parsowana).
+chat-format: "<prefix><gray><player></gray> <dark_gray>»</dark_gray> <white><message>"
+say-format: "<gray>[Server] <white><message>"
+
+# Jesli true, nierozpoznane %placeholder% sa usuwane.
+# %nexo_...% jest najpierw zamieniane na <glyph:...> / <shift:...>, wiec nie zniknie.
+remove-unresolved-placeholders: true
+
+# Wymagane na serwerze non-premium (online-mode=false).
+# Anuluje podpisany czat 1.19+ i wysyla wiadomosc jako systemowa — bez "weryfikacji".
+# Na cracked plugin sam to wlacza, nawet jak tu stoi false.
+unsigned-chat: true
+
+swear-filter:
+  enabled: true
+  bypass-permission: chatfixer.swear.bypass
+  notify-permission: chatfixer.swear.notify
+  # Prywatne wiadomosci tez sa sprawdzane (obejscie czatu).
+  filter-commands:
+    - msg
+    - tell
+    - w
+    - whisper
+    - r
+    - m
+    - pm
+    - message
+
+  # Blokada czatu za punkty z TEJ wiadomosci (1-9). Wiecej slow = suma, mute bierze max 9.
+  mute-by-points:
+    1: 30s
+    2: 1m
+    3: 5m
+    4: 10m
+    5: 15m
+    6: 30m
+    7: 1h
+    8: 3h
+    9: 12h
+
+  # Dodatkowe kary po liczbie WPADEk (nie punktow). Kolejnosc: mute zawsze, potem to.
+  extra-punishments:
+    3: kick
+    5: tempban 1d
+    8: tempban 7d
+    12: ban
+
+  messages:
+    prefix: "<red><bold>Czat</bold></red> "
+    blocked: "<gray>Przeklenstwo: <white>+{points} pkt</white>. Czat zablokowany na <white>{duration}</white>. Wpadka <white>{strikes}</white>."
+    muted: "<gray>Czat zablokowany. Zostalo: <white>{duration}</white>"
+    kicked: "<red>Wyrzucono z serwera za przeklenstwa."
+    tempbanned: "<red>Ban czasowy za przeklenstwa: <white>{duration}</white>"
+    banned: "<red>Ban za przeklenstwa."
+    staff-notify: "<gray>{player} <red>+{points} pkt</red>, mute <white>{duration}</white>, wpadka <white>{strikes}</white>"
+
+  # Slowo: punkty 1-9. Mozesz dodawac i zmieniac. Omija kropki, cyfry i powtorzenia liter (k.u.r.w.a, kuuurwa).
+  words:
+    kurwa: 5
+    kurwy: 5
+    skurwysyn: 8
+    skurwiel: 7
+    chuj: 4
+    jebac: 6
+    jebany: 6
+    pierdol: 5
+    pierdolic: 5
+    spierdalaj: 7
+    spierdol: 6
+    cipa: 4
+    pizda: 6
+    suka: 3
+    debil: 2
+    idiota: 1
+    dupa: 1
+    cholera: 1
+    kutas: 4
+    fuck: 4
+    shit: 2
+    bitch: 4
+    asshole: 5

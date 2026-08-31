@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "id": "header",
+      "title": "Regulamin — Easy HC",
+      "body": "To serwer **Easy Hardcore**: świat na trudności Easy, zasady hardcore.\nJedno życie. Śmierć kończy twoją rozgrywkę na ten sezon (reset / spectate — jak ogłosi ekipa).\n\nKlikając **Zweryfikuj**, liczysz **cyfra + cyfra** i dostajesz rangę **Gracz**. Minecraft spinasz na kanale **klucz**. Potwierdzasz że:\n• przeczytałeś ten regulamin,\n• masz **13+** lat (wymóg Discorda),\n• rozumiesz, że śmierć w HC **nie jest błędem serwera**.\n\n_Nieznajomość zasad nie zwalnia z kary._",
+      "color": "gold"
+    },
+    {
+      "id": "s1",
+      "title": "§1  Społeczność",
+      "body": "**1.1** Zero hejtu, rasizmu, homofobii, seksizmu, doxxowania i mowy nienawiści.\n**1.2** Po śmierci nie floodujesz czatu żalami i nie winisz ekipy. Ticket, nie drama na ogólnym.\n**1.3** Kłótnie na priv albo ticket — nie rozwalasz całego DC.\n**1.4** Nick, avatar i status bez reklam, bez podszywania się pod staff / bota.\n**1.5** Ping staffu bez powodu = ostrzeżenie. `@everyone` / `@here` tylko ekipa.",
+      "color": "forest"
+    },
+    {
+      "id": "s2",
+      "title": "§2  Czat i AutoMod",
+      "body": "**2.1** Pisz na odpowiednich kanałach.\n**2.2** Zakaz spamu, floodu, CAPS-locka na całe zdania i powtarzania tej samej wiadomości.\n**2.3** Zakaz reklamy innych serwerów, IP i sklepów bez zgody admina.\n**2.4** Linki-scamy, „darmowe nitro”, skrócone URL — kasowane.\n**2.5** Wulgaryzmy: nie leci ściek. Staff z panelu może być wyłączony z kary.\n**2.6** NSFW, gore, wirusy, treści seksualne z udziałem nieletnich — **ban od razu**.",
+      "color": "forest"
+    },
+    {
+      "id": "s3",
+      "title": "§3  Głosowe",
+      "body": "**3.1** Zakaz earrape, soundboardu na maxa i wrzasku w mic.\n**3.2** Nagrywanie VC bez zgody wszystkich na kanale jest zakazane.\n**3.3** `/music` działa na każdym kanale głosowym. **only-muzyka** jest pod bota.\n**3.4** Staff może wyciszyć, zdeafować albo przenieść.",
+      "color": "forest"
+    },
+    {
+      "id": "s4",
+      "title": "§4  Easy HC — świat",
+      "body": "**4.1** Tryb: **Hardcore**, trudność **Easy**. Nie ma drugiej szansy w tym sezonie po śmierci (chyba że ekipa ogłosi inaczej).\n**4.2** Zakaz cheatów, X-Ray, makro, autoclickera, hacked clientów, duplikatów, exploitów i bugów ekonomii / itemów.\n**4.3** Totemy nieśmiertelności, keep inventory i obchodzenie śmierci (np. log-out w hitach, bug i-frame) = kara, często ban sezonowy.\n**4.4** Combat-log w PvP / podczas obrażeń = kara. Walczysz — dokańczasz.\n**4.5** Grief baz i kradzież: zgodnie z zasadami sezonu na ogłoszeniach. Świadomy grief poza zasadami = kara.\n**4.6** Alt pod ban albo pod śmierć HC = ban na wszystkie konta.\n**4.7** Konto: `/klucz` — **jedno Discord = jedno MC**.\n**4.8** Bug, który psuje HC (np. nieśmiertelność), zgłaszasz ticketem. Wykorzystanie = kara, nie „skill”.",
+      "color": "forest"
+    },
+    {
+      "id": "s5",
+      "title": "§5  Tickety, rangi, sklep",
+      "body": "**5.1** Ticket to zgłoszenie HC: śmierć, PvP, cheat, bug, sklep, odwołanie. Jeden temat = jeden ticket.\n**5.2** Ticket „wstań mnie bo umarłem” bez błędu serwera = odrzucenie. Easy HC nie jest softcore.\n**5.3** VIP / SVIP / MVIP / Elita / Twórca **nie** dają extra życia i nie są ponad regulaminem.\n**5.4** Chargeback, oszustwo przy płatności = ban.\n**5.5** Nie otwieraj ticketu z obelgami na ekipę — kosz + kara.",
+      "color": "forest"
+    },
+    {
+      "id": "s6",
+      "title": "§6  Kary",
+      "body": "**6.1** Ścieżka: ostrzeżenie → timeout → kick → ban czasowy / sezonowy → **ban na stałe**. Ciężkie wykroczenie (cheaty, alt, raid) skraca ścieżkę.\n**6.2** Kara jest logowana. Pytanie „dlaczego?” = ticket **odwołanie**, nie spam.\n**6.3** VPN pod ban, namawianie do cheatów, sprzedaż kont = zaostrzenie.\n**6.4** Ekipa ma ostatnie słowo. HC nie jest głosowaniem społeczności.\n**6.5** Podszywanie się pod staff = ban.\n**6.6** Atak na serwer, bota, panel = ban + zgłoszenie.",
+      "color": "warn"
+    },
+    {
+      "id": "s7",
+      "title": "§7  Sezon i koniec",
+      "body": "**7.1** Zasady sezonu (reset, spectate po śmierci, daty) ogłasza ekipa. Regulamin w panelu WWW albo na ogłoszeniach = aktualna wersja.\n**7.2** Duch zasad > kruczki. Easy nie znaczy „wyczyszczone HC”.\n**7.3** Discord i Minecraft ToS też obowiązują.\n\nPowodzenia na Easy HC. Nie umieraj głupio.\n**— Ekipa Eternal Forest**",
+      "color": "info"
+    }
+  ]
+}

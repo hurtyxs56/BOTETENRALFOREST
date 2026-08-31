@@ -1,0 +1,33 @@
+name: ChatFixer
+version: '1.1.3'
+main: pl.chatfixer.ChatFixer
+api-version: '1.21'
+softdepend: [PlaceholderAPI, LPC, Nexo, LuckPerms]
+authors: [EternalForest]
+description: Format czatu Paper 1.21.4 (non-premium, Nexo, filtr przeklenstw)
+commands:
+  say:
+    description: Sends an unsigned server message.
+    usage: /say <message>
+    permission: chatfixer.say
+  c:
+    description: Wyslij wiadomosc na czat (obejscie non-premium)
+    usage: /c <wiadomosc>
+    aliases: [chat]
+  chatfixer:
+    description: Administracja ChatFixer
+    usage: /chatfixer <reload|unmute|info|reset>
+    permission: chatfixer.admin
+permissions:
+  chatfixer.say:
+    description: Allows ChatFixer /say.
+    default: op
+  chatfixer.admin:
+    description: Administracja ChatFixer (reload, unmute, reset).
+    default: op
+  chatfixer.swear.bypass:
+    description: Omija filtr przeklenstw.
+    default: false
+  chatfixer.swear.notify:
+    description: Powiadomienia o przeklenstwach.
+    default: op

@@ -1,0 +1,51 @@
+name: EternalForestBridge
+main: pl.eternalforest.EternalForestPlugin
+version: 1.0.0
+api-version: '1.21'
+softdepend: [PlaceholderAPI, LuckPerms]
+authors: [EternalForest]
+description: Most między serwerem Minecraft a panelem Eternal Forest
+website: https://eternalforest.pl
+
+commands:
+  link:
+    description: Polacz Discord — bez kodu: kod na DC, z kodem: kod z Discorda
+    usage: /klucz [kod z Discorda]
+    aliases: [klucz, verify, weryfikacja]
+  eforest:
+    description: Admin mostu
+    usage: /eforest <reload|status>
+    permission: eternalforest.admin
+    permission-message: Brak uprawnien do administracji mostu Eternal Forest.
+
+permissions:
+  eternalforest.admin:
+    description: Administracja mostu Eternal Forest
+    default: op
+  eternalforest.rank.owner:
+    description: Ranga OWNER
+    default: false
+  eternalforest.rank.wlasciciel:
+    description: Ranga Wlasciciel
+    default: false
+  eternalforest.rank.admin:
+    description: Ranga ADMIN
+    default: false
+  eternalforest.rank.mod:
+    description: Ranga MOD
+    default: false
+  eternalforest.rank.moderator:
+    description: Ranga moderator
+    default: false
+  eternalforest.rank.helper:
+    description: Ranga HELPER
+    default: false
+  eternalforest.rank.mvp:
+    description: Ranga MVP
+    default: false
+  eternalforest.rank.vip:
+    description: Ranga VIP
+    default: false
+  eternalforest.rank.gracz:
+    description: Ranga GRACZ
+    default: false

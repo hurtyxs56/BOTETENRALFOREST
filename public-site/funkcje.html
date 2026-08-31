@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Funkcje · Eternal Forest Bot</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="fireflies" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <header class="public-nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13h.01M15 13h.01"/></svg></span>
+        Eternal Forest <span class="brand-tag">Bot</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="/">Start</a>
+        <a class="nav-link is-active" href="/funkcje">Funkcje</a>
+        <a class="nav-link" href="/komendy">Komendy</a>
+        <a class="nav-link" href="/rekrutacja">Rekrutacja</a>
+        <a class="btn btn-accent" href="/panel">Panel</a>
+      </nav>
+      <button type="button" class="btn btn-ghost nav-toggle" id="nav-open">Menu</button>
+    </div>
+  </header>
+  <div class="drawer" id="drawer">
+    <aside class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <span class="serif" style="font-size:1.2rem">Menu</span>
+        <button type="button" class="btn btn-ghost" id="nav-close">Zamknij</button>
+      </div>
+      <a class="drawer-link" href="/">Start</a>
+      <a class="drawer-link is-active" href="/funkcje">Funkcje</a>
+      <a class="drawer-link" href="/komendy">Komendy</a>
+      <a class="drawer-link" href="/rekrutacja">Rekrutacja</a>
+      <a class="drawer-link" href="/discord">Zaproś bota</a>
+    </aside>
+  </div>
+
+  <main class="page space">
+    <header class="page-hero">
+      <p class="page-kicker">Live</p>
+      <h1 class="serif" style="font-size:clamp(1.85rem,3vw,2.6rem);margin:0">Funkcje bota</h1>
+      <p>To, co bot robi na serwerze Discord. Staff steruje komendami i panelem.</p>
+    </header>
+
+    <div class="stat-grid">
+      <article class="forest-card"><p class="label">Bot</p><p class="stat-value">Online</p><p class="moss"><span class="dot on"></span> KluczBot na hostingu</p></article>
+      <article class="forest-card"><p class="label">Komendy</p><p class="stat-value">27</p><p class="moss">slash commands</p></article>
+      <article class="forest-card"><p class="label">Tickety</p><p class="stat-value">/ticket</p><p class="moss">przycisk + modal</p></article>
+      <article class="forest-card"><p class="label">Setup</p><p class="stat-value">/setup</p><p class="moss">rangi i kanały</p></article>
+    </div>
+
+    <div class="feature-grid">
+      <article class="forest-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h2 class="serif" style="margin:0;font-size:1.25rem">AutoMod</h2>
+        <p class="moss">Filtry czatu Discord. Działają od razu po starcie bota.</p>
+        <div class="am-row"><span>Spam</span><span class="dot on"></span></div>
+        <div class="am-row"><span>Flood</span><span class="dot on"></span></div>
+        <div class="am-row"><span>Reklamy / IP</span><span class="dot on"></span></div>
+        <div class="am-row"><span>Zaproszenia Discord</span><span class="dot on"></span></div>
+        <div class="am-row"><span>Linki</span><span class="dot on"></span></div>
+        <div class="am-row"><span>CAPS</span><span class="dot on"></span></div>
+        <div class="am-row"><span>Wulgaryzmy</span><span class="dot on"></span></div>
+        <div class="am-row"><span>Spam pingów</span><span class="dot on"></span></div>
+        <a class="gold" href="/komendy">Komendy moderacji →</a>
+      </article>
+      <article class="forest-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18M7 20h10M7 4h10v16H7z"/></svg></div>
+        <h2 class="serif" style="margin:0;font-size:1.25rem">Tickety</h2>
+        <p class="moss">Kanał ticket-panel z przyciskiem, modal tematu, zamykanie. Staff widzi kanał po /setup.</p>
+        <a class="btn btn-accent" href="/komendy">/ticket create</a>
+      </article>
+      <article class="forest-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/></svg></div>
+        <h2 class="serif" style="margin:0;font-size:1.25rem">Muzyka</h2>
+        <p class="moss">Kolejka na kanale głosowym. YouTube i SoundCloud przez yt-dlp + FFmpeg. Spotify tylko do metadanych (bez Premium). Bez Lavalink.</p>
+        <a class="gold" href="/komendy">Komendy /music →</a>
+      </article>
+      <article class="forest-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/></svg></div>
+        <h2 class="serif" style="margin:0;font-size:1.25rem">Giveaway i eventy</h2>
+        <p class="moss">Start konkursu i ogłoszenie wydarzenia na kanałach z setupu.</p>
+        <a class="gold" href="/komendy">/giveaway · /event →</a>
+      </article>
+      <article class="forest-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/></svg></div>
+        <h2 class="serif" style="margin:0;font-size:1.25rem">Rangi i kanały</h2>
+        <p class="moss">Po dodaniu bota: Gracz, VIP, SVIP, MVP, Helper, Moderator, Admin, Właściciel + komplet kategorii.</p>
+        <a class="btn btn-ghost" href="/komendy">/setup</a>
+      </article>
+      <article class="forest-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h2 class="serif" style="margin:0;font-size:1.25rem">Most Minecraft</h2>
+        <p class="moss">Plugin EternalForestBridge na Paperze. Bot i ta strona działają bez niego.</p>
+        <a class="gold" href="/komendy">Komendy mostu →</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="serif" style="font-size:1.25rem;margin:0">Eternal Forest Bot</p>
+        <p class="moss">Funkcje na żywo na Twoim serwerze Discord.</p>
+      </div>
+      <div>
+        <p class="label">Nawigacja</p>
+        <div class="footer-links">
+          <a href="/">Start</a>
+          <a href="/komendy">Komendy</a>
+          <a href="/discord">Zaproś bota</a>
+        </div>
+      </div>
+      <div>
+        <p class="label">Discord</p>
+        <div class="footer-links"><a href="{{INVITE}}">Invite</a></div>
+      </div>
+    </div>
+    <p class="footer-copy">© {{YEAR}} Eternal Forest</p>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

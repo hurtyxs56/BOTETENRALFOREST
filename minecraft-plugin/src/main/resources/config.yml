@@ -1,0 +1,32 @@
+bridge:
+  # strona GAMEHOST (bot + most WebSocket), NIE port gry 10185 i NIE stare API :4000
+  url: "ws://178.63.21.58:26043/bridge"
+  site: "ws://178.63.21.58:26043/bridge"
+  site-port: 26043
+  port: 4000
+  secret: "ef_bridge_7fK9mQ2xV8rN4pL6zT1wY5aC3dE9uH0s"
+server:
+  ip: "89.144.32.66"
+  port: 10185
+  max-players: 100
+  version: "1.21.6"
+
+messages:
+  prefix: "&2[Eternal Forest]&r "
+  link-usage: "&e/klucz &7— kod z gry na Discord  &e/klucz EF-XXXXXX &7— kod z Discorda"
+  link-wait-code: "&7Most generuje kod. Wpisz go na Discordzie: kanal klucz → Kod z Minecraft."
+  link-sent: "&aKod z Discorda poszedl mostem. Czekaj na potwierdzenie."
+  link-offline: "&cMost jest rozlaczony. Sprobuj ponownie za chwile."
+  link-ok: "&aKonto Discord polaczone&f: {discord}"
+  link-fail: "&cNie udalo sie polaczyc konta&f: {reason}"
+  link-mc-code: "&aKod na Discord: &f{code}&a. Kanal #klucz → przycisk Kod z Minecraft."
+  verify-hint: "&7Powiazanie DC: &f/klucz &7(kod na Discord) albo &f/klucz EF-XXXXXX"
+  muted: "&cJestes wyciszony. Powod: &f{reason}"
+  muted-until: "&7Wyciszenie wygasa: &f{until}"
+  no-permission: "&cBrak uprawnien."
+  eforest-usage: "&eUzycie: /eforest reload | status"
+  reloaded: "&aKonfiguracja mostu zostala przeladowana."
+  status-online: "&aMost: polaczony"
+  status-offline: "&cMost: rozlaczony"
+  unknown-player: "&cNie znaleziono gracza."
+  players-header: "&7Gracze online: &f{count}&7/&f{max}"

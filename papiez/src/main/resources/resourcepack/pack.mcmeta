@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 63,
+    "supported_formats": {
+      "min_inclusive": 46,
+      "max_inclusive": 64
+    },
+    "description": "§6Papież Event§r\nKlucz i Skrzynka Papieża"
+  }
+}

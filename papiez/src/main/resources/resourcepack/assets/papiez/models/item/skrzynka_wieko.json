@@ -1,0 +1,40 @@
+{
+  "credit": "EternalForest Papiez Event",
+  "texture_size": [64, 64],
+  "textures": {
+    "0": "papiez:item/atlas",
+    "1": "papiez:item/skrzynka_wieko",
+    "particle": "papiez:item/particle"
+  },
+  "elements": [
+    {
+      "name": "lid",
+      "from": [1, 0, 1],
+      "to": [15, 4, 15],
+      "faces": {
+        "north": {"uv": [0, 4, 32, 12], "texture": "#1"},
+        "east": {"uv": [0, 0, 16, 8], "texture": "#0"},
+        "south": {"uv": [0, 4, 32, 12], "texture": "#1"},
+        "west": {"uv": [0, 0, 16, 8], "texture": "#0"},
+        "up": {"uv": [0, 0, 32, 16], "texture": "#1"},
+        "down": {"uv": [32, 0, 48, 16], "texture": "#0"}
+      }
+    },
+    {
+      "name": "lock_top",
+      "from": [6.5, -1.5, 13.6],
+      "to": [9.5, 1.5, 15.4],
+      "faces": {
+        "north": {"uv": [0, 0, 8, 8], "texture": "#0"},
+        "east": {"uv": [32, 0, 36, 8], "texture": "#0"},
+        "south": {"uv": [0, 0, 8, 8], "texture": "#0"},
+        "west": {"uv": [32, 0, 36, 8], "texture": "#0"},
+        "up": {"uv": [0, 0, 8, 4], "texture": "#0"},
+        "down": {"uv": [32, 0, 40, 4], "texture": "#0"}
+      }
+    }
+  ],
+  "display": {
+    "fixed": {"rotation": [0, 180, 0], "scale": [1.15, 1.15, 1.15]}
+  }
+}

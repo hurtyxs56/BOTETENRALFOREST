@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administracja · Eternal Forest</title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <main class="page">
+    <article class="forest-card" style="max-width:36rem;margin:4rem auto;padding:2.2rem 1.6rem">
+      <p class="page-kicker">Tylko ekipa</p>
+      <h1 class="serif" style="font-size:2rem;margin:0">Panel administracji</h1>
+      <p class="moss" style="margin-top:0.75rem">Ta strona nie jest dla graczy. Wejście mają wyłącznie Administrator / Zarządzanie serwerem na Discordzie Eternal Forest.</p>
+      {{DENIED}}
+      {{SECRET_HINT}}
+      <p class="moss" style="margin-top:1.2rem">Żeby logowanie Discord działało, w <strong>Discord Developer Portal</strong> → Twoja aplikacja → <strong>OAuth2</strong> → Redirects wklej <em>dokładnie</em> ten adres (bez spacji, ten sam http/https):</p>
+      <p class="cmd" style="margin-top:0.75rem;word-break:break-all">{{REDIRECT}}</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn btn-discord" href="/login">Zaloguj Discordem</a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-copy">© {{YEAR}} Eternal Forest · administracja</p>
+  </footer>
+</body>
+</html>

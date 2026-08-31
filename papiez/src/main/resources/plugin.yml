@@ -1,0 +1,31 @@
+name: Papiez
+prefix: PAPIEŻ
+main: pl.eternalforest.papiez.PapiezPlugin
+version: 1.0.0
+api-version: '1.21'
+folia-supported: false
+authors: [EternalForest]
+description: Event Papieża — Klucz Papieża, Skrzynka Papieża i wyrzucanie kluczy
+website: https://eternalforest.pl
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  papiez:
+    description: Event Papieża — GUI, start, stop i konfiguracja
+    usage: /papiez [gui|start|stop|setspawn|setboatstart|setboatend|setkeylocation|testkey|reload|status]
+    aliases: [pope, papież, vatican]
+
+permissions:
+  papiez.use:
+    description: Otwieranie Skrzynki Papieża kluczem
+    default: true
+  papiez.pope:
+    description: Wyrzucanie Kluczy Papieża przyciskiem Q podczas eventu
+    default: false
+  papiez.admin:
+    description: Pełna administracja eventu Papieża
+    default: op
+    children:
+      papiez.use: true
+      papiez.pope: true

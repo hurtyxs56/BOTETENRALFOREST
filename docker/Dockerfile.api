@@ -1,0 +1,24 @@
+FROM node:20-alpine AS deps
+WORKDIR /repo
+COPY package.json ./
+COPY shared ./shared
+COPY web/backend/package.json ./web/backend/package.json
+COPY database/prisma ./database/prisma
+RUN npm install --workspace=@eternal-forest/api --workspace=@eternal-forest/shared
+
+FROM node:20-alpine AS build
+WORKDIR /repo
+COPY --from=deps /repo /repo
+COPY shared ./shared
+COPY web/backend ./web/backend
+COPY database ./database
+WORKDIR /repo/web/backend
+RUN npx prisma generate --schema ../../database/prisma/schema.prisma && npm run build
+
+FROM node:20-alpine
+WORKDIR /repo
+ENV NODE_ENV=production
+COPY --from=build /repo /repo
+WORKDIR /repo/web/backend
+EXPOSE 4000
+CMD ["sh", "-c", "npx prisma db push --schema ../../database/prisma/schema.prisma --accept-data-loss && npm run prisma:seed && node dist/index.js"]

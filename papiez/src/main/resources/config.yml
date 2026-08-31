@@ -1,0 +1,241 @@
+# =============================================================================
+# PAPIEŻ EVENT — Eternal Forest
+# Paper 1.21.6
+#
+# Grafikę (modele/tekstury) zmieniasz w:
+#   plugins/Papiez/resource-pack/assets/papiez/
+# Po zmianie PNG/JSON: /papiez reload  (plugin przebuduje ZIP i hash)
+# =============================================================================
+
+timezone: Europe/Warsaw
+
+event:
+  enabled: true
+  hour: 21
+  minute: 37
+  # SPAWN = pojawia się na setspawn | BOAT = przypływa barką
+  appearance: BOAT
+  catch-up: false
+  resume-after-restart: true
+  broadcast-radius: 80
+  hologram-name: "&6&l✝ PAPIEŻ ✝"
+  hologram-counter: "&eKlucze dzisiaj: &f%thrown%&7/&f%planned%"
+
+keys:
+  throwing-enabled: true
+  # npc = Papież-NPC wyrzuca sam | player = gracz-Papież wyrzuca Q | both
+  throw-mode: both
+  auto-throw-delay-ticks: 45
+  auto-throw-start-delay-ticks: 60
+  pickup-delay-ticks: 30
+  throw-power: 0.48
+  throw-upward: 0.26
+  arm-raise-ticks: 6
+  arm-release-ticks: 5
+  chances:
+    1: 50
+    2: 30
+    3: 15
+    4: 5
+
+pope:
+  # Nick lub UUID gracza, który jest Papieżem (Q). Puste = tylko NPC, chyba że gracz ma papiez.pope
+  player: ""
+  give-keys-to-player: true
+
+items:
+  key:
+    material: GOLD_NUGGET
+    item-model: papiez:klucz_papieza
+    custom-model-data: 2137
+    name: "&6&lKLUCZ PAPIEŻA"
+    lore:
+      - "&7Klucz do &6Skrzynki Papieża"
+      - "&8Wyrzucony podczas wydarzenia"
+      - "&ePPM &7na skrzynkę, aby otworzyć"
+    glow: true
+    max-stack: 16
+  chest:
+    material: GOLD_INGOT
+    item-model: papiez:skrzynka_papieza
+    custom-model-data: 2138
+    name: "&6&lSKRZYNKA PAPIEŻA"
+    lore:
+      - "&7Wymaga &6Klucza Papieża"
+      - "&ePPM na blok &7— postaw skrzynkę"
+      - "&ePPM w powietrzu &7— otwórz z ekwipunku"
+    glow: true
+    max-stack: 8
+  chest-open-model: papiez:skrzynka_papieza_open
+  chest-body-model: papiez:skrzynka_korpus
+  chest-lid-model: papiez:skrzynka_wieko
+  pope-model: papiez:papiez
+
+chest:
+  consume-key: true
+  consume-chest-item: true
+  place-shift-only: false
+  open-animation-ticks: 14
+  rewards:
+    - material: DIAMOND
+      amount: 4
+      chance: 35
+      name: "&bDiamenty Papieża"
+      lore:
+        - "&7Nagroda ze Skrzynki Papieża"
+    - material: GOLDEN_APPLE
+      amount: 3
+      chance: 25
+      name: "&6Złote jabłko"
+    - material: EXPERIENCE_BOTTLE
+      amount: 16
+      chance: 20
+    - material: EMERALD
+      amount: 8
+      chance: 12
+      name: "&aSzmaragdy"
+    - material: NETHERITE_INGOT
+      amount: 1
+      chance: 5
+      name: "&8&lSztabka netheritu"
+    - material: TOTEM_OF_UNDYING
+      amount: 1
+      chance: 3
+      name: "&6Totem Papieża"
+
+boat:
+  entity: OAK_BOAT
+  speed: 0.28
+  arrive-distance: 1.35
+
+sounds:
+  throw:
+    enabled: true
+    sound: "minecraft:entity.item.pickup"
+    volume: 1.0
+    pitch: 0.7
+    radius: 24
+  throw-whoosh:
+    enabled: true
+    sound: "minecraft:entity.ender_dragon.flap"
+    volume: 0.55
+    pitch: 1.6
+    radius: 24
+  chest-open:
+    enabled: true
+    sound: "minecraft:block.chest.open"
+    volume: 1.0
+    pitch: 0.85
+    radius: 16
+  chest-reward:
+    enabled: true
+    sound: "minecraft:entity.player.levelup"
+    volume: 0.9
+    pitch: 1.15
+    radius: 16
+  disappear:
+    enabled: true
+    sound: "MUSIC_DISC_PIGSTEP"
+    volume: 1.0
+    pitch: 1.0
+    radius: 50
+  arrive:
+    enabled: true
+    sound: "minecraft:block.bell.use"
+    volume: 0.9
+    pitch: 0.8
+    radius: 40
+  gui:
+    enabled: true
+    sound: "minecraft:ui.button.click"
+    volume: 0.4
+    pitch: 1.2
+    radius: 8
+
+particles:
+  throw:
+    enabled: true
+    particle: END_ROD
+    count: 18
+    extra: 0.02
+  throw-burst:
+    enabled: true
+    particle: FIREWORK
+    count: 12
+    extra: 0.04
+  chest-open:
+    enabled: true
+    particle: TOTEM_OF_UNDYING
+    count: 40
+    extra: 0.12
+  disappear:
+    enabled: true
+    particle: GLOW
+    count: 70
+    extra: 0.08
+  disappear-burst:
+    enabled: true
+    particle: SOUL_FIRE_FLAME
+    count: 35
+    extra: 0.03
+
+resource-pack:
+  send-on-join: true
+  required: false
+  prompt: "&6Papież Event &7— resource pack z Kluczem i Skrzynką Papieża"
+  # Publiczny host, pod który gracze łączą się do serwera (IP lub domena)
+  public-host: ""
+  http-server:
+    enabled: true
+    port: 8765
+  # Jeśli ustawisz url, plugin NIE serwuje pliku sam — używa tego adresu
+  url: ""
+
+messages:
+  prefix: "&6[✝ PAPIEŻ ✝] &f"
+  no-permission: "&cBrak uprawnień."
+  players-only: "&cTa komenda jest tylko dla graczy."
+  reload: "&aKonfiguracja i resource pack zostały przeładowane."
+  already-running: "&cEvent Papieża już trwa."
+  not-running: "&cEvent Papieża nie jest aktywny."
+  started: "&aEvent Papieża został uruchomiony."
+  stopped: "&eEvent Papieża został zatrzymany."
+  spawn-set: "&aUstawiono spawn Papieża."
+  boat-start-set: "&aUstawiono start barki."
+  boat-end-set: "&aUstawiono koniec barki."
+  key-location-set: "&aUstawiono miejsce wyrzucania kluczy."
+  missing-spawn: "&cUstaw spawn: &e/papiez setspawn"
+  missing-boat: "&cUstaw trasę barki: &e/papiez setboatstart &ci &e/papiez setboatend"
+  event-disabled: "&cEvent jest wyłączony w konfiguracji."
+  throwing-disabled: "&cWyrzucanie kluczy jest wyłączone."
+  test-key: "&aWyrzucono testowy klucz."
+  test-disappear: "&eTest znikania Papieża."
+  given-key: "&aOtrzymano &eKlucz Papieża&a."
+  given-chest: "&aOtrzymano &6Skrzynkę Papieża&a."
+  need-key: "&cPotrzebujesz &6Klucza Papieża&c, aby otworzyć skrzynkę."
+  chest-placed: "&aPostawiono Skrzynkę Papieża."
+  chest-busy: "&cTa skrzynka jest właśnie otwierana."
+  reward-won: "&aWygrałeś: &e%item% &7x%amount%"
+  prompt-cancel: "&7Anulowano edycję. Wpisz &ewyjdź &7aby anulować następnym razem."
+  prompt-message: "&eWpisz nową treść wiadomości na czacie. &7(&ewyjdź&7 = anuluj)"
+  prompt-sound: "&eWpisz nazwę dźwięku, np. &fMUSIC_DISC_PIGSTEP &7lub &fminecraft:music_disc.pigstep"
+  prompt-saved: "&aZapisano: &f%value%"
+  throw-one: "&7Papież wyrzuca klucz... &8(%thrown%/%planned%)"
+  throw-done: "&6[✝ PAPIEŻ ✝] &fDzisiaj wyrzuciłem &e%amount% &f%keys_word%!"
+  actionbar: "&6Klucze dzisiaj: &e%thrown%&7/&e%planned%"
+  status-idle: "&7Event nieaktywny. Następny start: &e%time% &7(Europe/Warsaw)"
+  status-running: "&aEvent trwa. Faza: &e%phase% &7| Klucze: &e%thrown%&7/&e%planned%"
+  status-done: "&eDzisiejszy event zakończony. Klucze: &f%thrown%&7/&f%planned%"
+  help-header: "&6&lPapież Event &7— komendy"
+  usage: "&cUżycie: &e/papiez <gui|start|stop|setspawn|setboatstart|setboatend|setkeylocation|testkey|reload|status>"
+
+gui:
+  title: "&6&lPAPIEŻ EVENT"
+  fill-material: BLACK_STAINED_GLASS_PANE
+  chances-title: "&6Szanse kluczy 1–4"
+  messages-title: "&6Wiadomości"
+  music-title: "&6Muzyka i dźwięki"
+  effects-title: "&6Efekty"
+  hour-title: "&6Godzina eventu"
+  appearance-title: "&6Sposób pojawienia"
+  crate-title: "&6Skrzynka Papieża"

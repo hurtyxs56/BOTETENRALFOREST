@@ -1,0 +1,67 @@
+{
+  "credit": "EternalForest Papiez Event",
+  "texture_size": [64, 64],
+  "textures": {
+    "0": "papiez:item/atlas",
+    "1": "papiez:item/skrzynka_papieza",
+    "particle": "papiez:item/particle"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [1, 0, 1],
+      "to": [15, 9, 15],
+      "faces": {
+        "north": {"uv": [0, 16, 32, 32], "texture": "#1"},
+        "east": {"uv": [32, 0, 48, 16], "texture": "#0"},
+        "south": {"uv": [0, 16, 32, 32], "texture": "#1"},
+        "west": {"uv": [32, 0, 48, 16], "texture": "#0"},
+        "up": {"uv": [0, 32, 32, 48], "texture": "#0"},
+        "down": {"uv": [48, 32, 64, 48], "texture": "#0"}
+      }
+    },
+    {
+      "name": "lock_base",
+      "from": [6.5, 6.5, 14.6],
+      "to": [9.5, 9, 16.0],
+      "faces": {
+        "north": {"uv": [0, 0, 8, 8], "texture": "#0"},
+        "east": {"uv": [32, 0, 36, 8], "texture": "#0"},
+        "south": {"uv": [0, 0, 8, 8], "texture": "#0"},
+        "west": {"uv": [32, 0, 36, 8], "texture": "#0"},
+        "up": {"uv": [0, 0, 8, 4], "texture": "#0"},
+        "down": {"uv": [32, 0, 40, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "cross_v",
+      "from": [7.4, 3.2, 14.85],
+      "to": [8.6, 6.4, 15.4],
+      "faces": {
+        "north": {"uv": [0, 32, 4, 44], "texture": "#0"},
+        "south": {"uv": [0, 32, 4, 44], "texture": "#0"},
+        "east": {"uv": [32, 32, 34, 48], "texture": "#0"},
+        "west": {"uv": [32, 32, 34, 48], "texture": "#0"},
+        "up": {"uv": [0, 32, 4, 34], "texture": "#0"},
+        "down": {"uv": [0, 32, 4, 34], "texture": "#0"}
+      }
+    },
+    {
+      "name": "cross_h",
+      "from": [6.3, 4.3, 14.85],
+      "to": [9.7, 5.4, 15.4],
+      "faces": {
+        "north": {"uv": [32, 32, 44, 36], "texture": "#0"},
+        "south": {"uv": [32, 32, 44, 36], "texture": "#0"},
+        "east": {"uv": [32, 32, 34, 36], "texture": "#0"},
+        "west": {"uv": [32, 32, 34, 36], "texture": "#0"},
+        "up": {"uv": [0, 32, 12, 34], "texture": "#0"},
+        "down": {"uv": [0, 32, 12, 34], "texture": "#0"}
+      }
+    }
+  ],
+  "display": {
+    "fixed": {"rotation": [0, 180, 0], "scale": [1.15, 1.15, 1.15]},
+    "ground": {"translation": [0, 3, 0], "scale": [0.45, 0.45, 0.45]}
+  }
+}

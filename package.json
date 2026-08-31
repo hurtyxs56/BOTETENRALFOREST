@@ -1,0 +1,27 @@
+{
+  "name": "eternal-forest",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "description": "Kompletny system Minecraft + Discord + Web dla serwera Eternal Forest",
+  "workspaces": [
+    "discord-bot"
+  ],
+  "scripts": {
+    "start": "node index.js",
+    "postinstall": "node scripts/ensure-bot-deps.js",
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "db:generate": "npm run prisma:generate -w @eternal-forest/api",
+    "db:migrate": "npm run prisma:migrate -w @eternal-forest/api",
+    "db:push": "npm run prisma:push -w @eternal-forest/api",
+    "db:seed": "npm run prisma:seed -w @eternal-forest/api"
+  },
+  "dependencies": {
+    "tsx": "^4.19.3",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
